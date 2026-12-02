@@ -1,11 +1,8 @@
-
 import java.util.Scanner;
 
 interface AccessControl {
     String getRole();
-
     int getAccessLevel();
-
     boolean canAccess(int requiredLevel);
 }
 
@@ -51,13 +48,11 @@ class Administrator implements AccessControl {
     }
 }
 
-public class Main {
+public class EmployeeAccessandPermissionSystem {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-
         int type = sc.nextInt();
         int requiredLevel = sc.nextInt();
-
         AccessControl access;
 
         if (type == 1) {
@@ -71,5 +66,6 @@ public class Main {
         System.out.println("Role: " + access.getRole());
         System.out.println("Access Level: " + access.getAccessLevel());
         System.out.println("Can Access: " + access.canAccess(requiredLevel));
+        sc.close();
     }
 }

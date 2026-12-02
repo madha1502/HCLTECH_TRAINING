@@ -1,8 +1,7 @@
-
 import java.util.Scanner;
 
 abstract class Doctor {
-    double consultationCharge;
+    protected double consultationCharge;
 
     Doctor(double charge) {
         consultationCharge = charge;
@@ -44,19 +43,16 @@ class EmergencyDoctor extends Doctor {
         return "Emergency Doctor";
     }
 
-    @Override
     double calculateTotalBill(double testCharges) {
         return consultationCharge + testCharges;
     }
 }
 
-public class Main {
+public class HospitalBillingSystem {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-
         int type = sc.nextInt();
         double testCharges = sc.nextDouble();
-
         Doctor doctor;
 
         if (type == 1) {
@@ -67,11 +63,10 @@ public class Main {
             doctor = new EmergencyDoctor();
         }
 
-        double total = doctor.calculateTotalBill(testCharges);
-
         System.out.println("Doctor Type: " + doctor.getDoctorType());
         System.out.printf("Consultation Charge: %.2f%n", doctor.consultationCharge);
         System.out.printf("Test Charges: %.2f%n", testCharges);
-        System.out.printf("Total Bill: %.2f%n", total);
+        System.out.printf("Total Bill: %.2f%n", doctor.calculateTotalBill(testCharges));
+        sc.close();
     }
 }

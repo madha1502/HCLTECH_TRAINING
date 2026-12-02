@@ -1,11 +1,10 @@
-
 import java.util.Scanner;
 
 class Delivery {
-    double orderAmount;
+    protected double orderAmount;
 
-    Delivery(double amount) {
-        orderAmount = amount;
+    Delivery(double orderAmount) {
+        this.orderAmount = orderAmount;
     }
 
     double calculateDeliveryCharge() {
@@ -18,7 +17,6 @@ class RegularDelivery extends Delivery {
         super(amount);
     }
 
-    @Override
     double calculateDeliveryCharge() {
         return orderAmount + 40.0;
     }
@@ -29,19 +27,16 @@ class ExpressDelivery extends Delivery {
         super(amount);
     }
 
-    @Override
     double calculateDeliveryCharge() {
-        return orderAmount + 80.0 + (orderAmount * 5 / 100);
+        return orderAmount + 80.0 + orderAmount * 0.05;
     }
 }
 
-public class Main {
+public class FoodDeliveryOrder {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-
         int type = sc.nextInt();
         double amount = sc.nextDouble();
-
         Delivery delivery;
 
         if (type == 1) {
@@ -51,5 +46,6 @@ public class Main {
         }
 
         System.out.printf("%.2f%n", delivery.calculateDeliveryCharge());
+        sc.close();
     }
 }

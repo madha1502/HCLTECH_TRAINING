@@ -1,64 +1,70 @@
 import java.util.Scanner;
+
 abstract class Employee {
     private int employeeId;
     private String employeeName;
-    public Employee(int employeeId, String employeeName) {
+
+    Employee(int employeeId, String employeeName) {
         this.employeeId = employeeId;
         this.employeeName = employeeName;
     }
+
     public int getEmployeeId() {
         return employeeId;
     }
+
     public String getEmployeeName() {
         return employeeName;
     }
-    public abstract double calculateSalary();
+
+    abstract double calculateSalary();
 }
+
 class FullTimeEmployee extends Employee {
     private double monthlySalary;
-    public FullTimeEmployee(int employeeId, String employeeName, double monthlySalary) {
-        super(employeeId, employeeName);
-        this.monthlySalary = monthlySalary;
+
+    FullTimeEmployee(int id, String name, double salary) {
+        super(id, name);
+        monthlySalary = salary;
     }
-    @Override
-    public double calculateSalary() {
+
+    double calculateSalary() {
         return monthlySalary;
     }
 }
+
 class ContractEmployee extends Employee {
     private int workingDays;
     private double dailyRate;
-    public ContractEmployee(int employeeId, String employeeName, int workingDays, double dailyRate) {
-        super(employeeId, employeeName);
-        this.workingDays = workingDays;
-        this.dailyRate = dailyRate;
+
+    ContractEmployee(int id, String name, int days, double rate) {
+        super(id, name);
+        workingDays = days;
+        dailyRate = rate;
     }
-    @Override
-    public double calculateSalary() {
+
+    double calculateSalary() {
         return workingDays * dailyRate;
     }
 }
-public class Main {
+
+public class EmployeeSalaryProcessing {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        if (!scanner.hasNextInt()) return;
-        int employeeType = scanner.nextInt();
-        int employeeId = scanner.nextInt();
-        String employeeName = scanner.next();
-        Employee employee = null;
-        if (employeeType == 1) {
-            double monthlySalary = scanner.nextDouble();
-            employee = new FullTimeEmployee(employeeId, employeeName, monthlySalary);
-        } else if (employeeType == 2) {
-            int workingDays = scanner.nextInt();
-            double dailyRate = scanner.nextDouble();
-            employee = new ContractEmployee(employeeId, employeeName, workingDays, dailyRate);
+        Scanner sc = new Scanner(System.in);
+        int type = sc.nextInt();
+        int id = sc.nextInt();
+        String name = sc.next();
+        Employee employee;
+
+        if (type == 1) {
+            employee = new FullTimeEmployee(id, name, sc.nextDouble());
+        } else {
+            employee = new ContractEmployee(id, name, sc.nextInt(), sc.nextDouble());
         }
-        if (employee != null) {
-            System.out.println("Employee ID: " + employee.getEmployeeId());
-            System.out.println("Employee Name: " + employee.getEmployeeName());
-            System.out.printf("Salary: %.2f%n", employee.calculateSalary());
-        }
-        scanner.close();
+
+        System.out.println("Employee ID: " + employee.getEmployeeId());
+        System.out.println("Employee Name: " + employee.getEmployeeName());
+        System.out.printf("Salary: %.2f%n", employee.calculateSalary());
+        sc.close();
     }
 }
