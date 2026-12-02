@@ -1,53 +1,60 @@
-import java.util.*;
-abstract class BankAccount{
-    int accountNumber;
-    double balance;
-    BankAccount(int accountNumber,double balance){
+import java.util.Scanner;
+
+class BankAccount {
+    protected int accountNumber;
+    protected double balance;
+
+    BankAccount(int accountNumber, double balance) {
         this.accountNumber = accountNumber;
         this.balance = balance;
     }
-    public abstract double calculateFinalBalance();
-}
-class SavingsAccount extends BankAccount{
-    double intrestRate;
-    SavingsAccount(int accountNumber,double balance,double intrestRate){
-        super(accountNumber,balance);
-        this.intrestRate=intrestRate;
-    }
-    @Override
-    public double calculateFinalBalance(){
-        double FinalBalance = balance+(balance*intrestRate/100);
-        return FinalBalance;
+
+    double calculateFinalBalance() {
+        return balance;
     }
 }
-class CurrentAccount extends BankAccount{
-    double overdraftLimit;
-    CurrentAccount(int accountNumber,double balance,double overdraftLimit){
-        super(accountNumber,balance);
-        this.overdraftLimit=overdraftLimit;
+
+class SavingsAccount extends BankAccount {
+    private double interestRate;
+
+    SavingsAccount(int number, double balance, double rate) {
+        super(number, balance);
+        interestRate = rate;
     }
-    @Override
-    public double calculateFinalBalance(){
-        double availabeAmount = balance+overdraftLimit;
-        return availabeAmount;
+
+    double calculateFinalBalance() {
+        return balance + balance * interestRate / 100;
     }
 }
-public class Main{
-    public static void main(String args[]){
+
+class CurrentAccount extends BankAccount {
+    private double overdraftLimit;
+
+    CurrentAccount(int number, double balance, double limit) {
+        super(number, balance);
+        overdraftLimit = limit;
+    }
+
+    double calculateFinalBalance() {
+        return balance + overdraftLimit;
+    }
+}
+
+public class BankingAccountManagement {
+    public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        int accountType = sc.nextInt();
-        int accountNumber = sc.nextInt();
+        int type = sc.nextInt();
+        int number = sc.nextInt();
         double balance = sc.nextDouble();
         BankAccount account;
-        if(accountType==1){
-            double intrestRate = sc.nextDouble();
-            account = new SavingsAccount(accountNumber,balance,intrestRate);
+
+        if (type == 1) {
+            account = new SavingsAccount(number, balance, sc.nextDouble());
+        } else {
+            account = new CurrentAccount(number, balance, sc.nextDouble());
         }
-        else{
-            double overdraftLimit = sc.nextDouble();
-            account = new CurrentAccount(accountNumber,balance,overdraftLimit);
-        }
-        System.out.printf("%.2f%n",account.calculateFinalBalance());
+
+        System.out.printf("%.2f%n", account.calculateFinalBalance());
         sc.close();
     }
 }

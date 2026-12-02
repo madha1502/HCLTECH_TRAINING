@@ -1,14 +1,13 @@
-
 import java.util.Scanner;
 
 class Product {
-    int productId;
-    String productName;
-    double price;
+    protected int productId;
+    protected String productName;
+    protected double price;
 
-    Product(int id, String name, double price) {
-        productId = id;
-        productName = name;
+    Product(int productId, String productName, double price) {
+        this.productId = productId;
+        this.productName = productName;
         this.price = price;
     }
 
@@ -22,9 +21,8 @@ class ElectronicsProduct extends Product {
         super(id, name, price);
     }
 
-    @Override
     double calculateDiscount() {
-        return price * 12 / 100;
+        return price * 0.12;
     }
 }
 
@@ -33,9 +31,8 @@ class ClothingProduct extends Product {
         super(id, name, price);
     }
 
-    @Override
     double calculateDiscount() {
-        return price * 20 / 100;
+        return price * 0.20;
     }
 }
 
@@ -44,21 +41,18 @@ class GroceryProduct extends Product {
         super(id, name, price);
     }
 
-    @Override
     double calculateDiscount() {
-        return price * 5 / 100;
+        return price * 0.05;
     }
 }
 
-public class Main {
+public class ECommerceProductPricing {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-
         int type = sc.nextInt();
         int id = sc.nextInt();
         String name = sc.next();
         double price = sc.nextDouble();
-
         Product product;
 
         if (type == 1) {
@@ -70,11 +64,10 @@ public class Main {
         }
 
         double discount = product.calculateDiscount();
-        double finalPrice = price - discount;
-
         System.out.println("Product ID: " + product.productId);
         System.out.println("Product Name: " + product.productName);
         System.out.printf("Discount: %.2f%n", discount);
-        System.out.printf("Final Price: %.2f%n", finalPrice);
+        System.out.printf("Final Price: %.2f%n", product.price - discount);
+        sc.close();
     }
 }

@@ -1,15 +1,13 @@
-
 import java.util.Scanner;
 
 abstract class Course {
-    double courseFee;
+    protected double courseFee;
 
-    Course(double fee) {
-        courseFee = fee;
+    Course(double courseFee) {
+        this.courseFee = courseFee;
     }
 
     abstract double calculateDiscount();
-
     abstract String getCourseType();
 
     double calculateFinalFee() {
@@ -23,7 +21,7 @@ class ProgrammingCourse extends Course {
     }
 
     double calculateDiscount() {
-        return courseFee * 10 / 100;
+        return courseFee * 0.10;
     }
 
     String getCourseType() {
@@ -37,7 +35,7 @@ class DataScienceCourse extends Course {
     }
 
     double calculateDiscount() {
-        return courseFee * 15 / 100;
+        return courseFee * 0.15;
     }
 
     String getCourseType() {
@@ -51,7 +49,7 @@ class CloudCourse extends Course {
     }
 
     double calculateDiscount() {
-        return courseFee * 5 / 100;
+        return courseFee * 0.05;
     }
 
     String getCourseType() {
@@ -59,13 +57,11 @@ class CloudCourse extends Course {
     }
 }
 
-public class Main {
+public class OnlineCourseFeeCalculation {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-
         int type = sc.nextInt();
         double fee = sc.nextDouble();
-
         Course course;
 
         if (type == 1) {
@@ -79,5 +75,6 @@ public class Main {
         System.out.println("Course Type: " + course.getCourseType());
         System.out.printf("Discount: %.2f%n", course.calculateDiscount());
         System.out.printf("Final Fee: %.2f%n", course.calculateFinalFee());
+        sc.close();
     }
 }
